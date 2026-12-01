@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 
+import '../../messages/error_messages.dart';
 import '../../models/error_info.dart';
+import '../../parsers/api_error_parser.dart';
 import '../error_mapper.dart';
 
 class DioErrorMapper implements ErrorMapper {
@@ -17,20 +19,25 @@ class DioErrorMapper implements ErrorMapper {
   ErrorInfo _map(DioException exception) {
     if (exception.type == DioExceptionType.badResponse) {
       final data = exception.response?.data;
-      if (data is Map<String, dynamic>) {
-        final title = data['title'];
-        final message = data['message'];
-        if (message is String && message.isNotEmpty) {
-          return ErrorInfo(
-            title: title is String ? title : '',
-            message: message,
-            reportToCrashlytics: (exception.response?.statusCode ?? 0) >= 500,
-          );
-        }
-      }
+      final statusCode = exception.response?.statusCode ?? 0;
+      final parsed = ApiErrorParser.parse(data, status: statusCode);
+      final info = parsed.toErrorInfo();
       return ErrorInfo(
-        message: _handleHttpError(exception.response?.statusCode ?? 0),
-        reportToCrashlytics: (exception.response?.statusCode ?? 0) >= 500,
+        title: info.title,
+        message: info.messageKey == ErrorMessageKeys.unknown
+            ? _handleHttpError(statusCode)
+            : info.message,
+        code: info.code,
+        kind: info.kind,
+        retryable: info.retryable,
+        retryAfterSeconds: info.retryAfterSeconds,
+        suggestedAction: info.suggestedAction,
+        actionLabel: info.actionLabel,
+        fieldErrors: info.fieldErrors,
+        technicalDetails: info.technicalDetails,
+        messageKey: info.messageKey,
+        messageArgs: info.messageArgs,
+        reportToCrashlytics: statusCode >= 500,
       );
     }
     switch (exception.type) {
