@@ -15,6 +15,7 @@ Future<void> main() async {
         defaultValue: 'YOUR_SENTRY_DSN',
       );
       options.tracesSampleRate = 1.0;
+      options.sendDefaultPii = false;
     },
     appRunner: () {
       ErrorHandler.setReporter(const SentryErrorReporter());
@@ -24,4 +25,4 @@ Future<void> main() async {
 }
 ```
 
-لا تضع DSN أو أسراراً في المستودع. استخدم `--dart-define=SENTRY_DSN=...` أو آلية أسرار CI. `SentryErrorReporter` يرسل `code`, `kind`, `messageKey`, `operation`, `retryable`, `fatal` فقط ولا يرسل `technicalDetails`.
+لا تضع DSN أو أسراراً في المستودع. استخدم `--dart-define=SENTRY_DSN=...` أو آلية أسرار CI. `SentryErrorReporter` يرسل `code`, `kind`, `messageKey`, `operation`, `retryable`, `fatal` فقط ولا يرسل `technicalDetails`. `options.sendDefaultPii = false;` يقلل جمع البيانات الشخصية.
