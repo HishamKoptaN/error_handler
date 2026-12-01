@@ -1,6 +1,7 @@
 import 'mappers/error_mapper.dart';
 import 'mappers/types/dio_error_mapper.dart';
 import 'mappers/types/firebase_error_mapper.dart';
+import 'mappers/types/firebase_functions_error_mapper.dart';
 import 'mappers/types/platform_error_mapper.dart';
 import 'mappers/types/socket_error_mapper.dart';
 import 'mappers/types/timeout_error_mapper.dart';
@@ -11,6 +12,7 @@ import 'reporters/error_reporter.dart';
 class ErrorHandler {
   static final List<ErrorMapper> _mappers = <ErrorMapper>[
     DioErrorMapper(),
+    FirebaseFunctionsErrorMapper(),
     FirebaseErrorMapper(),
     SocketErrorMapper(),
     TimeoutErrorMapper(),
