@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'messages/error_messages.dart';
+
 class CustomErrorWidget extends StatelessWidget {
   final String message;
   final VoidCallback? onRetry;
@@ -23,7 +25,10 @@ class CustomErrorWidget extends StatelessWidget {
             ),
             if (onRetry != null) ...[
               const SizedBox(height: 16),
-              ElevatedButton(onPressed: onRetry, child: Text('اعادة المحاولة')),
+              ElevatedButton(
+              onPressed: onRetry,
+              child: Text(ErrorMessageCatalog.ar.resolve(ErrorMessageKeys.retry)),
+            ),
             ],
           ],
         ),

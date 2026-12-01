@@ -1,4 +1,6 @@
 import 'package:flutter/services.dart';
+
+import '../../messages/error_messages.dart';
 import '../../models/error_info.dart';
 import '../error_mapper.dart';
 
@@ -13,21 +15,25 @@ class PlatformErrorMapper implements ErrorMapper {
     final e = error as PlatformException;
     switch (e.code) {
       case 'PERMISSION_DENIED':
-        return ErrorInfo(
-          title: 'permission_denied',
+        return const ErrorInfo(
           message: 'تم رفض الصلاحية المطلوبة.',
+          code: 'permission_denied',
+          kind: 'permission_denied',
+          messageKey: ErrorMessageKeys.permissionDenied,
         );
-
       case 'NOT_AVAILABLE':
-        return ErrorInfo(
-          title: 'not_available',
+        return const ErrorInfo(
           message: 'هذه الميزة غير متاحة على هذا الجهاز.',
+          code: 'not_available',
+          kind: 'not_available',
+          messageKey: ErrorMessageKeys.notAvailable,
         );
-
       default:
         return ErrorInfo(
-          title: 'unknown_error',
-          message: error.message ?? 'حدث خطأ بالنظام.',
+          message: 'حدث خطأ بالنظام.',
+          code: e.code,
+          kind: 'platform',
+          messageKey: ErrorMessageKeys.unknown,
         );
     }
   }

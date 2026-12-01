@@ -13,7 +13,6 @@ class FirebaseErrorMapper implements ErrorMapper {
   ErrorInfo map(Object error, StackTrace? stackTrace) {
     final e = error as FirebaseAuthException;
     debugPrint('Firebase code: ${e.code}');
-    debugPrint('Firebase message: ${e.message}');
     return ErrorInfo(message: _getAuthErrorMessage(e.code));
   }
 
