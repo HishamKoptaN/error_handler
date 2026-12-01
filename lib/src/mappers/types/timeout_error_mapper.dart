@@ -1,6 +1,5 @@
 import 'dart:async';
 import '../../../error_handler.dart';
-import '../../models/error_info.dart';
 
 class TimeoutErrorMapper implements ErrorMapper {
   @override
